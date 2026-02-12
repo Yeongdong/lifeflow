@@ -1,0 +1,22 @@
+[project]
+name = "lifeflow"
+version = "0.1.0"
+description = "AI-powered personal life coach with Telegram bot"
+requires-python = ">=3.10"
+dependencies = [
+    "python-telegram-bot>=21.0",
+    "claude-agent-sdk>=0.1.0",
+    "aiosqlite>=0.19.0",
+    "chromadb>=0.4.0",
+    "onnxruntime>=1.16.0",
+    "apscheduler>=3.10.0",
+    "watchdog>=3.0.0",
+    "telegramify-markdown>=0.1.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["bot", "agent", "db", "search", "indexer", "scheduler"]
