@@ -193,7 +193,7 @@ Phase 1을 구현해줘:
 4. claude_agent.py — Agent SDK로 Claude 호출 (Max 구독 인증)
 5. 텔레그램 메시지 → Claude 응답 → 텔레그램 전송
 
-텔레그램 봇 토큰: 8484973196:AAGFyaT8oFuYu2qyMz7UrwOewbtDqO2COoE
+⚠️ 텔레그램 봇 토큰은 .env 파일에 설정하세요 (절대 Git에 커밋하지 마세요)
 ```
 
 ### Phase 2 시작 프롬프트

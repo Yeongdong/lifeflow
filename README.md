@@ -39,10 +39,21 @@ pip install python-telegram-bot claude-agent-sdk aiosqlite chromadb onnxruntime 
 
 ### 4. 환경 설정
 
-`config.py`에서 텔레그램 봇 토큰 설정:
+**⚠️ 중요: 봇 토큰을 절대 Git에 커밋하지 마세요!**
 
-```python
-TELEGRAM_BOT_TOKEN = "your-bot-token-here"
+`.env` 파일을 생성하고 텔레그램 봇 토큰 설정:
+
+```bash
+# .env 파일 생성
+cp .env.example .env
+
+# .env 파일 편집
+nano .env
+```
+
+`.env` 파일 내용:
+```bash
+TELEGRAM_BOT_TOKEN=your-bot-token-here
 ```
 
 ### 5. 실행
@@ -164,6 +175,34 @@ SDK 클라이언트 연결 완료: 7780765247
 Claude에게 메시지 전송 (사용자: 7780765247): 안녕하세요...
 응답 수신 (길이: 228)
 ```
+
+## 🔐 보안 주의사항
+
+### 봇 토큰 관리
+
+**절대 하지 말아야 할 것:**
+- ❌ 봇 토큰을 코드에 직접 작성
+- ❌ 봇 토큰을 Git에 커밋
+- ❌ 봇 토큰을 공개 저장소에 업로드
+
+**해야 할 것:**
+- ✅ `.env` 파일에 토큰 저장
+- ✅ `.env` 파일을 `.gitignore`에 추가 (이미 되어 있음)
+- ✅ 토큰이 노출되면 즉시 revoke
+
+### 토큰 노출 시 조치
+
+1. **즉시 BotFather에서 토큰 revoke**
+   - @BotFather → /mybots → API Token → Revoke current token
+2. **새 토큰 발급**
+3. **`.env` 파일 업데이트**
+4. **봇 재시작**
+
+### 개인정보 보호
+
+- 모든 개인정보는 로컬 SQLite DB에만 저장
+- 외부 서버로 전송되지 않음
+- `data/` 폴더는 `.gitignore`에 포함
 
 ## 🛠️ 문제 해결
 
